@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chart.js</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+</head>
+<body>
+    <p>
+        Más información en <a href="https://www.chartjs.org/docs/latest/getting-started/" target="_blank">Chart.js</a>, y ahora de vuelta a la <a href="index.html">portada</a>
+    </p>
+
+    <canvas id="aqui"></canvas>
+    <canvas id="alla"></canvas>
+            
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        //Barras
+        new Chart("aqui", {
+            type: "bar",
+            data: {
+                labels:["Metropolitana", "Valparaiso", "Biobío", "Maule", "Araucanía", "O'Higgins"],
+                datasets: [{
+                    label: "Habitantes",
+                    data: [7400741, 1896052, 1613059, 1123008, 1010423, 987228],
+                    backgroundColor: [
+                        'rgba(255, 255, 255, 0.5)'
+                    ],
+                    borderColor: [
+                        'white',
+        
+                    ],
+                    borderWidth: 1
+                }],
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        display: false,
+                    },
+                },
+            },
+        });
+
+        // Líneas
+        new Chart("alla", {
+            type: "line",
+            data: {
+                labels: ["Metropolitana", "Valparaiso", "Biobío", "Maule", "Araucanía", "O'Higgins"],
+                datasets: [
+                    {
+                        label: "Una cosa",
+                        data: [7400741, 1896052, 1613059, 1123008, 1010423, 987228],
+                        borderColor: 'black',
+                        borderWidth: 1
+                    },
+                    {
+                        label: "Otra cosa",
+                        data: [230741, 23896053, 16413059, 1823008, 2010423, 1087228],
+                        borderColor: 'white',
+                        borderWidth: 2
+                    }
+                ]
+            }
+        });
+    </script>
+</body>
+</html>
